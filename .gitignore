@@ -1,3 +1,12 @@
+<<<<<<< HEAD
+node_modules
+.next
+out
+coverage
+npm-debug.log*
+.DS_Store
+.env*
+=======
 # Logs
 logs
 *.log
@@ -141,3 +150,4 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+>>>>>>> eb172884797065e0313dca440ec8e401fa3b863b
