@@ -13,14 +13,23 @@ html {
 body {
   @apply bg-brand-cream text-brand-royal antialiased;
   font-family: Arial, Helvetica, sans-serif;
+  background-image: radial-gradient(circle at top, rgba(123, 174, 212, 0.15), transparent 35%), linear-gradient(180deg, #fdfbf7 0%, #f9f3ea 100%);
 }
 
 * {
   box-sizing: border-box;
 }
 
+::selection {
+  background: rgba(185, 28, 28, 0.18);
+}
+
 @layer components {
   .brand-shell {
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-tag {
+    @apply text-sm font-bold uppercase tracking-[0.28em] text-brand-red;
   }
 }

@@ -1,4 +1,5 @@
-import { ArrowRight, BadgeCheck, ChevronRight, Star } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
+import Link from 'next/link';
 import { CommunityWall } from '@/components/CommunityWall';
 import { DistributorPortal } from '@/components/DistributorPortal';
 import { Hero } from '@/components/Hero';
@@ -19,23 +20,25 @@ export default function Home() {
       <Hero />
 
       <section className="brand-shell py-16 md:py-20">
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.28em] text-brand-red">A legacy reborn</p>
-            <h2 className="mt-4 text-3xl font-black uppercase text-brand-royal sm:text-4xl">
-              The story behind the crunch
-            </h2>
-          </div>
+        <div className="rounded-[2rem] border border-brand-royal/10 bg-white/70 p-5 shadow-brand backdrop-blur-sm md:p-8">
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.28em] text-brand-red">A legacy reborn</p>
+              <h2 className="mt-4 text-3xl font-black uppercase leading-tight text-brand-royal sm:text-4xl">
+                The story behind the crunch
+              </h2>
+            </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            {highlights.map((item) => (
-              <div key={item} className="rounded-2xl border border-brand-royal/10 bg-white p-5 shadow-sm">
-                <div className="mb-3 inline-flex rounded-full bg-brand-blue/20 p-2 text-brand-red">
-                  <Star className="h-5 w-5" />
+            <div className="grid gap-4 sm:grid-cols-3">
+              {highlights.map((item) => (
+                <div key={item} className="rounded-2xl border border-brand-royal/10 bg-brand-cream p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                  <div className="mb-3 inline-flex rounded-full bg-brand-blue/20 p-2 text-brand-red">
+                    <Star className="h-5 w-5" />
+                  </div>
+                  <p className="text-base font-semibold text-brand-royal">{item}</p>
                 </div>
-                <p className="text-base font-semibold text-brand-royal">{item}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -50,9 +53,9 @@ export default function Home() {
               <p className="text-sm font-bold uppercase tracking-[0.28em] text-brand-cream/80">Distributor opportunity</p>
               <h3 className="mt-3 text-3xl font-black uppercase sm:text-4xl">Grow with the legend</h3>
             </div>
-            <button className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-6 py-3 text-base font-bold text-white transition hover:bg-brand-crimson">
+            <Link href="/distributors" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-6 py-3 text-base font-bold text-white transition hover:bg-brand-crimson">
               Apply Now <ArrowRight className="h-4 w-4" />
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -68,11 +71,11 @@ export default function Home() {
           </div>
 
           <div className="flex flex-wrap gap-6 text-sm text-white/75">
-            <a href="#" className="transition hover:text-white">Our Story</a>
-            <a href="#" className="transition hover:text-white">Products</a>
-            <a href="#" className="transition hover:text-white">Distributors</a>
-            <a href="#" className="transition hover:text-white">Community</a>
-            <a href="#" className="transition hover:text-white">Contact</a>
+            <Link href="/our-story" className="transition hover:text-white">Our Story</Link>
+            <Link href="/products" className="transition hover:text-white">Products</Link>
+            <Link href="/distributors" className="transition hover:text-white">Distributors</Link>
+            <Link href="/community" className="transition hover:text-white">Community</Link>
+            <a href="mailto:hello@okinbiscuits.com" className="transition hover:text-white">Contact</a>
           </div>
         </div>
       </footer>
