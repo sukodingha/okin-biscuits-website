@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, BadgeCheck, Boxes } from 'lucide-react';
 
 export function Hero() {
@@ -55,25 +56,18 @@ export function Hero() {
           <div className="absolute -right-8 bottom-8 h-36 w-36 rounded-full bg-brand-red/25 blur-3xl" />
 
           <div className="relative rounded-[2rem] border border-white/40 bg-white/25 p-5 shadow-brand backdrop-blur-sm">
-            <div className="rounded-[1.5rem] border border-brand-royal/15 bg-brand-cream p-5">
-              <div className="rounded-[1.25rem] bg-brand-royal p-5 text-white shadow-xl shadow-brand-royal/20">
-                <div className="mb-4 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.25em] text-brand-blue">
-                  <span>Okin</span>
-                  <span>Biscuits</span>
-                </div>
-
-                <div className="rounded-[1.1rem] bg-gradient-to-br from-brand-red via-brand-amber to-brand-gold p-5 text-brand-royal">
-                  <div className="rounded-[1rem] border border-brand-royal/25 bg-brand-cream/90 p-4 text-center">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-red">Since 1980</p>
-                    <div className="mt-4 rounded-full bg-brand-red px-3 py-2 text-xs font-black uppercase tracking-[0.2em] text-white">
-                      Coaster Classic
-                    </div>
-                    <div className="mt-6 text-5xl font-black leading-none text-brand-royal">OKIN</div>
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.32em] text-brand-royal/75">
-                      Crunch • Heritage • Joy
-                    </p>
-                  </div>
-                </div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-brand-royal/15 bg-brand-cream shadow-xl shadow-brand-royal/20">
+              <Image
+                src="/images/okin-pix.jpg"
+                alt="Okin Biscuits"
+                fill
+                priority
+                sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, 90vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-x-4 bottom-4 border border-white/50 bg-brand-royal/85 px-4 py-3 text-center text-white backdrop-blur-sm">
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-blue">Since 1980</p>
+                <p className="mt-1 text-sm font-black uppercase tracking-[0.2em]">Okin Biscuits</p>
               </div>
             </div>
           </div>

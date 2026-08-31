@@ -1,9 +1,12 @@
+import Image from 'next/image';
+
 const products = [
   {
     name: 'Coaster Classic',
     description: 'The signature golden biscuit that defined childhood favourites and family tea times.',
     accent: 'brand-red',
     tag: 'Best seller',
+    image: '/images/short-cake.jpg',
   },
   {
     name: 'Family Crunch',
@@ -39,20 +42,30 @@ export function ProductShowcase() {
               key={product.name}
               className="group overflow-hidden rounded-[2rem] border border-brand-royal/10 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-brand"
             >
-              <div
-                className={`mb-5 flex h-48 items-center justify-center rounded-[1.5rem] bg-gradient-to-br ${
-                  product.accent === 'brand-red'
-                    ? 'from-brand-red via-brand-red/90 to-orange-300'
-                    : product.accent === 'brand-gold'
+              {product.image ? (
+                <div className="relative mb-5 h-48 overflow-hidden rounded-[1.5rem] bg-brand-cream">
+                  <Image
+                    src={product.image}
+                    alt={`${product.name} Okin Biscuits`}
+                    fill
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className="object-cover transition duration-300 group-hover:scale-105"
+                  />
+                </div>
+              ) : (
+                <div
+                  className={`mb-5 flex h-48 items-center justify-center rounded-[1.5rem] bg-gradient-to-br ${
+                    product.accent === 'brand-gold'
                       ? 'from-brand-gold via-amber-400 to-brand-red'
                       : 'from-brand-royal via-brand-blue to-brand-red'
-                }`}
-              >
-                <div className="w-32 rounded-[1.2rem] border border-white/40 bg-white/15 px-4 py-5 text-center shadow-xl backdrop-blur-sm">
-                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white">OKIN</p>
-                  <div className="mt-3 text-3xl font-black text-white">{product.name.split(' ')[0]}</div>
+                  }`}
+                >
+                  <div className="w-32 rounded-[1.2rem] border border-white/40 bg-white/15 px-4 py-5 text-center shadow-xl backdrop-blur-sm">
+                    <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white">OKIN</p>
+                    <div className="mt-3 text-3xl font-black text-white">{product.name.split(' ')[0]}</div>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="mb-3 inline-flex rounded-full bg-brand-cream px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-brand-royal">
                 {product.tag}

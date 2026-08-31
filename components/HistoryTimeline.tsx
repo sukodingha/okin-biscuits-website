@@ -1,8 +1,12 @@
+import Image from 'next/image';
+
 const timelineEvents = [
   {
     year: '1980',
     title: 'Founded in Ijagbo',
     text: 'Chief Emmanuel Olatunji Adesoye established Okin Biscuits in Ijagbo, Kwara State, creating a local favorite built on quality and care.',
+    image: '/images/Adesoye.jpg',
+    imageAlt: 'Chief Emmanuel Olatunji Adesoye, founder of Okin Biscuits',
   },
   {
     year: '1980s–2000s',
@@ -48,8 +52,26 @@ export function HistoryTimeline() {
                 <div className="relative ml-14 rounded-2xl border border-white/10 bg-white/5 p-6 shadow-lg shadow-brand-royal/20 md:ml-0 md:pl-8">
                   <div className="absolute -left-[2.4rem] top-7 h-4 w-4 rounded-full border-4 border-brand-red bg-brand-red md:hidden" />
                   <div className="hidden md:absolute md:-left-6 md:top-8 md:block md:h-4 md:w-4 md:rounded-full md:border-4 md:border-brand-red md:bg-brand-red" />
-                  <h3 className="text-xl font-bold text-white">{event.title}</h3>
-                  <p className="mt-3 text-base text-white/80">{event.text}</p>
+                  {event.image ? (
+                    <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+                      <Image
+                        src={event.image}
+                        alt={event.imageAlt}
+                        width={128}
+                        height={128}
+                        className="h-28 w-28 shrink-0 border border-white/20 object-cover"
+                      />
+                      <div>
+                        <h3 className="text-xl font-bold text-white">{event.title}</h3>
+                        <p className="mt-3 text-base text-white/80">{event.text}</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <h3 className="text-xl font-bold text-white">{event.title}</h3>
+                      <p className="mt-3 text-base text-white/80">{event.text}</p>
+                    </>
+                  )}
                 </div>
               </div>
             ))}

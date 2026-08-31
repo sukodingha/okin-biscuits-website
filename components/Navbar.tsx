@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ArrowRight, Cookie, Menu } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, Menu } from 'lucide-react';
 
 const navItems = [
   { label: 'Our Story', href: '/our-story' },
@@ -13,14 +14,15 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/20 bg-brand-blue/90 backdrop-blur-sm">
       <div className="brand-shell flex items-center justify-between py-4">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-royal/20 bg-brand-cream text-brand-red shadow-sm">
-            <Cookie className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-royal/75">Okin</p>
-            <p className="text-sm font-bold text-brand-royal">Biscuits</p>
-          </div>
+        <Link href="/" className="relative block h-11 w-32 shrink-0" aria-label="Okin Biscuits home">
+          <Image
+            src="/images/okin-logo.jpg"
+            alt="Okin Biscuits"
+            fill
+            priority
+            sizes="128px"
+            className="object-contain object-left"
+          />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
