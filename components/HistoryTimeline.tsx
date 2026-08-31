@@ -5,7 +5,7 @@ const timelineEvents = [
     year: '1980',
     title: 'Founded in Ijagbo',
     text: 'Chief Emmanuel Olatunji Adesoye established Okin Biscuits in Ijagbo, Kwara State, creating a local favorite built on quality and care.',
-    image: '/images/Adesoye.jpg',
+    image: '/images/adesoye.jpg',
     imageAlt: 'Chief Emmanuel Olatunji Adesoye, founder of Okin Biscuits',
   },
   {
