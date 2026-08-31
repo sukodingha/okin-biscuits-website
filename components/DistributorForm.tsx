@@ -15,14 +15,40 @@ const initialState = {
 export function DistributorForm() {
   const [form, setForm] = useState(initialState);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (field: keyof typeof initialState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setError('');
+
+    try {
+      const response = await fetch('/api/distributors', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result?.error || 'Unable to submit application.');
+      }
+
+      setSubmitted(true);
+      setForm(initialState);
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : 'Submission failed.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -117,10 +143,17 @@ export function DistributorForm() {
 
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center rounded-full bg-brand-red px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-red/25 transition hover:bg-brand-crimson"
+          disabled={isSubmitting}
+          className="inline-flex w-full items-center justify-center rounded-full bg-brand-red px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-red/25 transition hover:bg-brand-crimson disabled:cursor-not-allowed disabled:opacity-70"
         >
-          Apply for Distribution Rights
+          {isSubmitting ? 'Submitting...' : 'Apply for Distribution Rights'}
         </button>
+
+        {error ? (
+          <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+            {error}
+          </div>
+        ) : null}
 
         {submitted ? (
           <div className="rounded-2xl border border-brand-red/20 bg-brand-red/5 px-4 py-3 text-sm font-medium text-brand-royal">

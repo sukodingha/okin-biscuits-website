@@ -1,0 +1,23 @@
+[
+  {
+    "id": "memory-1",
+    "name": "Aisha",
+    "city": "Ilorin",
+    "memory": "The first biscuit I ever bought after school. The crunch still feels like home.",
+    "createdAt": "2024-01-15T09:00:00.000Z"
+  },
+  {
+    "id": "memory-2",
+    "name": "Tunde",
+    "city": "Lagos",
+    "memory": "My mum always kept a pack in the kitchen. Okin meant comfort and celebration.",
+    "createdAt": "2024-01-18T12:30:00.000Z"
+  },
+  {
+    "id": "memory-3",
+    "name": "Nneka",
+    "city": "Ibadan",
+    "memory": "Still the same golden taste I remember from childhood—only better, because it’s back.",
+    "createdAt": "2024-01-22T07:45:00.000Z"
+  }
+]
