@@ -1,5 +1,3 @@
-import Image from 'next/image';
-
 const timelineEvents = [
   {
     year: '1980',
@@ -54,7 +52,7 @@ export function HistoryTimeline() {
                   <div className="hidden md:absolute md:-left-6 md:top-8 md:block md:h-4 md:w-4 md:rounded-full md:border-4 md:border-brand-red md:bg-brand-red" />
                   {event.image ? (
                     <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                      <Image
+                      <img
                         src={event.image}
                         alt={event.imageAlt}
                         width={128}

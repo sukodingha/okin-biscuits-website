@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight, BadgeCheck, Boxes } from 'lucide-react';
 
 export function Hero() {
@@ -57,13 +56,12 @@ export function Hero() {
 
           <div className="relative rounded-[2rem] border border-white/40 bg-white/25 p-5 shadow-brand backdrop-blur-sm">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border border-brand-royal/15 bg-brand-cream shadow-xl shadow-brand-royal/20">
-              <Image
+              <img
                 src="/images/okin-pix.jpg"
                 alt="Okin Biscuits"
-                fill
-                priority
-                sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, 90vw"
-                className="object-cover"
+                width={420}
+                height={525}
+                className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-x-4 bottom-4 border border-white/50 bg-brand-royal/85 px-4 py-3 text-center text-white backdrop-blur-sm">
                 <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-blue">Since 1980</p>

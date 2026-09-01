@@ -1,5 +1,3 @@
-import Image from 'next/image';
-
 const products = [
   {
     name: 'Coaster Classic',
@@ -44,12 +42,12 @@ export function ProductShowcase() {
             >
               {product.image ? (
                 <div className="relative mb-5 h-48 overflow-hidden rounded-[1.5rem] bg-brand-cream">
-                  <Image
+                  <img
                     src={product.image}
                     alt={`${product.name} Okin Biscuits`}
-                    fill
-                    sizes="(min-width: 768px) 30vw, 100vw"
-                    className="object-cover transition duration-300 group-hover:scale-105"
+                    width={480}
+                    height={192}
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   />
                 </div>
               ) : (
